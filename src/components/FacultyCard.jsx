@@ -1,75 +1,177 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
-const FacultyCard = ({ name, designation, photo, email, linkedin, phone, quote, subjects, facebook, instagram }) => {
+const FacultyCard = ({ name, designation, photo, email, linkedin, facebook, instagram, phone, quote, subjects }) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  const [ref, inView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const validSubjects = subjects && Array.isArray(subjects) ? subjects.filter(subject =>
+    subject && subject.name && subject.session
+  ) : [];
+
+  const socialLinks = [
+    {
+      icon: "fas fa-envelope",
+      href: email ? `mailto:${email}` : null,
+      color: "text-red-500 hover:text-red-600",
+      title: email || "Email not available",
+      condition: email
+    },
+    {
+      icon: "fab fa-instagram",
+      href: instagram,
+      color: "text-pink-500 hover:text-pink-600",
+      title: "Instagram",
+      condition: instagram
+    },
+    {
+      icon: "fab fa-facebook",
+      href: facebook,
+      color: "text-blue-700 hover:text-blue-800",
+      title: "Facebook",
+      condition: facebook
+    },
+    {
+      icon: "fab fa-linkedin",
+      href: linkedin,
+      color: "text-blue-600 hover:text-blue-700",
+      title: "LinkedIn",
+      condition: linkedin
+    },
+    {
+      icon: "fas fa-phone",
+      href: phone ? `tel:${phone}` : null,
+      color: "text-green-500 hover:text-green-600",
+      title: phone || "Phone not available",
+      condition: phone
+    },
+  ];
+
+  const handleSocialClick = (link) => {
+    if (link.href) {
+      window.open(link.href, '_blank', 'noopener,noreferrer');
+    }
+  };
+
   return (
-    <div
-      data-aos="fade-up"
-      data-aos-duration="800"
-      data-aos-offset="150"
-      className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 p-6 text-center"
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      whileHover={{
+        scale: 1.02,
+        y: -5,
+        transition: { duration: 0.2 }
+      }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      className="card p-4 text-center hover-lift cursor-pointer overflow-hidden relative bg-gradient-to-br from-white via-gray-50 to-gray-100 border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300"
     >
       {/* Profile Image */}
-      <div className="w-28 h-28 mx-auto mb-3">
-        <img
-          src={photo}
-          alt={name}
-          className="w-full h-full rounded-full border-4 border-indigo-400 object-cover shadow"
-        />
-      </div>
+      <motion.div
+        className="w-24 h-24 mx-auto mb-4 relative"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.3 }}
+      >
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 p-1">
+          <img
+            src={photo}
+            alt={name}
+            className="w-full h-full rounded-full object-cover border-4 border-white shadow-lg"
+            loading="lazy"
+            onError={(e) => {
+              e.target.src = "/faculty/default.jpg";
+            }}
+          />
+        </div>
+      </motion.div>
 
-      {/* Name & Designation */}
-      <h3 className="text-xl font-bold text-gray-800">{name}</h3>
-      <p className="text-sm text-purple-600 font-medium">{designation}</p>
+      {/* Name */}
+      <motion.h3
+        className="text-lg font-bold text-gray-800 mb-1 group-hover:text-purple-600 transition-colors duration-300"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ delay: 0.2, duration: 0.5 }}
+      >
+        {name}
+      </motion.h3>
+
+      {/* Designation */}
+      <motion.p
+        className="text-xs text-purple-600 font-semibold mb-2"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ delay: 0.25, duration: 0.5 }}
+      >
+        {designation}
+      </motion.p>
 
       {/* Quote */}
-      {quote && <p className="text-sm italic text-gray-600 mt-1">"{quote}"</p>}
+      <motion.p
+        className="text-xs italic text-gray-600 mt-1 leading-relaxed mb-3"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ delay: 0.3, duration: 0.5 }}
+      >
+        "{quote}"
+      </motion.p>
 
       {/* Subjects Taught */}
-      {subjects && subjects.length > 0 && (
-        <div className="mt-4 text-sm text-gray-700">
-          <p className="font-semibold mb-1 text-indigo-600">📘 Subjects Taught:</p>
-          <ul className="list-disc list-inside space-y-1">
-            {subjects.map((subject, index) =>
-              subject.name && subject.session ? (
-                <li key={index}>
-                  <span className="font-medium">{subject.name}</span> —{" "}
-                  <span className="italic">{subject.session}</span>
-                </li>
-              ) : null
-            )}
-          </ul>
-        </div>
+      {validSubjects.length > 0 && (
+        <motion.div
+          className="mb-4"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.35, duration: 0.5 }}
+        >
+          <h4 className="text-sm font-semibold text-gray-700 mb-2">Subjects Taught:</h4>
+          <div className="space-y-1">
+            {validSubjects.map((subject, index) => (
+              <div key={index} className="text-xs text-gray-600 bg-gray-50 px-2 py-1 rounded">
+                <span className="font-medium">{subject.name}</span>
+                <span className="text-gray-500 ml-1">({subject.session})</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       )}
 
-      {/* Contact Icons */}
-      <div className="flex justify-center flex-wrap gap-5 mt-5 text-xl">
-        {email && (
-          <a href={`mailto:${email}`} target="_blank" rel="noreferrer" title={email}>
-            <i className="fas fa-envelope text-red-500 hover:scale-110 transition-transform"></i>
-          </a>
-        )}
-        {linkedin && (
-          <a href={linkedin} target="_blank" rel="noreferrer" title="LinkedIn">
-            <i className="fab fa-linkedin text-blue-600 hover:scale-110 transition-transform"></i>
-          </a>
-        )}
-        {facebook && (
-          <a href={facebook} target="_blank" rel="noreferrer" title="Facebook">
-            <i className="fab fa-facebook text-blue-700 hover:scale-110 transition-transform"></i>
-          </a>
-        )}
-        {instagram && (
-          <a href={instagram} target="_blank" rel="noreferrer" title="Instagram">
-            <i className="fab fa-instagram text-pink-500 hover:scale-110 transition-transform"></i>
-          </a>
-        )}
-        {phone && (
-          <a href={`tel:${phone}`} rel="noreferrer" title={phone}>
-            <i className="fas fa-phone text-green-500 hover:scale-110 transition-transform"></i>
-          </a>
-        )}
-      </div>
-    </div>
+      {/* Social Media Icons */}
+      <motion.div
+        className="flex justify-center gap-3 mt-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ delay: 0.4, duration: 0.5 }}
+      >
+        {socialLinks.filter(link => link.condition).map((link, index) => (
+          <motion.button
+            key={index}
+            onClick={() => handleSocialClick(link)}
+            title={link.title}
+            whileHover={{
+              scale: 1.2,
+              y: -3,
+            }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            className={`${link.color} text-lg social-icon ${!link.href ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} hover:scale-110 transition-transform duration-200`}
+            disabled={!link.href}
+          >
+            <i className={link.icon}></i>
+          </motion.button>
+        ))}
+      </motion.div>
+
+      {/* Hover Effect Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-lg"></div>
+    </motion.div>
   );
 };
 

@@ -1,0 +1,122 @@
+export const faculty = [
+  {
+    name: "Dr. Amit Kumar",
+    designation: "Head of Department",
+    photo: "/faculty/1.jpg",
+    email: "faculty1@gmail.com",
+    phone: "+91 9876543210",
+    linkedin: "https://linkedin.com/in/amit-kumar",
+    facebook: "https://facebook.com/amit.kumar",
+    instagram: "https://instagram.com/amit_kumar",
+    quote: "Excellence in education is not a skill, it's an attitude.",
+    subjects: ["Digital Electronics", "Microprocessors", "Computer Architecture"]
+  },
+  {
+    name: "Dr. Priya Sharma",
+    designation: "Associate Professor",
+    photo: "/faculty/2.jpg",
+    email: "faculty2@gmail.com",
+    phone: "+91 9876543211",
+    linkedin: "https://linkedin.com/in/priya-sharma",
+    facebook: "https://facebook.com/priya.sharma",
+    instagram: "https://instagram.com/priya_sharma",
+    quote: "Learning is a treasure that will follow its owner everywhere.",
+    subjects: ["Communication Systems", "Signal Processing", "Wireless Communication"]
+  },
+  {
+    name: "Prof. Rajesh Verma",
+    designation: "Assistant Professor",
+    photo: "/faculty/3.jpg",
+    email: "faculty3@gmail.com",
+    phone: "+91 9876543212",
+    linkedin: "https://linkedin.com/in/rajesh-verma",
+    facebook: "https://facebook.com/rajesh.verma",
+    instagram: "https://instagram.com/rajesh_verma",
+    quote: "The future belongs to those who believe in the beauty of their dreams.",
+    subjects: ["VLSI Design", "Digital Design", "Embedded Systems"]
+  },
+  {
+    name: "Dr. Sneha Patel",
+    designation: "Associate Professor",
+    photo: "/faculty/4.jpg",
+    email: "faculty4@gmail.com",
+    phone: "+91 9876543213",
+    linkedin: "https://linkedin.com/in/sneha-patel",
+    facebook: "https://facebook.com/sneha.patel",
+    instagram: "https://instagram.com/sneha_patel",
+    quote: "Education is the most powerful weapon which you can use to change the world.",
+    subjects: ["Control Systems", "Robotics", "Automation"]
+  },
+  {
+    name: "Prof. Vikas Singh",
+    designation: "Assistant Professor",
+    photo: "/faculty/5.jpg",
+    email: "faculty5@gmail.com",
+    phone: "+91 9876543214",
+    linkedin: "https://linkedin.com/in/vikas-singh",
+    facebook: "https://facebook.com/vikas.singh",
+    instagram: "https://instagram.com/vikas_singh",
+    quote: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    subjects: ["Power Electronics", "Electrical Machines", "Power Systems"]
+  },
+  {
+    name: "Dr. Anjali Gupta",
+    designation: "Associate Professor",
+    photo: "/faculty/6.jpg",
+    email: "faculty6@gmail.com",
+    phone: "+91 9876543215",
+    linkedin: "https://linkedin.com/in/anjali-gupta",
+    facebook: "https://facebook.com/anjali.gupta",
+    instagram: "https://instagram.com/anjali_gupta",
+    quote: "The only way to do great work is to love what you do.",
+    subjects: ["Network Analysis", "Circuit Theory", "Electronics"]
+  },
+  {
+    name: "Prof. Manish Kumar",
+    designation: "Assistant Professor",
+    photo: "/faculty/7.jpg",
+    email: "faculty7@gmail.com",
+    phone: "+91 9876543216",
+    linkedin: "https://linkedin.com/in/manish-kumar",
+    facebook: "https://facebook.com/manish.kumar",
+    instagram: "https://instagram.com/manish_kumar",
+    quote: "Innovation distinguishes between a leader and a follower.",
+    subjects: ["Digital Signal Processing", "Image Processing", "Machine Learning"]
+  },
+  {
+    name: "Dr. Ritu Sharma",
+    designation: "Associate Professor",
+    photo: "/faculty/8.jpg",
+    email: "faculty8@gmail.com",
+    phone: "+91 9876543217",
+    linkedin: "https://linkedin.com/in/ritu-sharma",
+    facebook: "https://facebook.com/ritu.sharma",
+    instagram: "https://instagram.com/ritu_sharma",
+    quote: "The best way to predict the future is to invent it.",
+    subjects: ["Computer Networks", "Data Communication", "Internet Technologies"]
+  },
+  {
+    name: "Prof. Deepak Verma",
+    designation: "Assistant Professor",
+    photo: "/faculty/9.jpg",
+    email: "faculty9@gmail.com",
+    phone: "+91 9876543218",
+    linkedin: "https://linkedin.com/in/deepak-verma",
+    facebook: "https://facebook.com/deepak.verma",
+    instagram: "https://instagram.com/deepak_verma",
+    quote: "Technology is best when it brings people together.",
+    subjects: ["Software Engineering", "Database Systems", "Web Technologies"]
+  },
+  {
+    name: "Dr. Sunita Kumar",
+    designation: "Associate Professor",
+    photo: "/faculty/10.jpg",
+    email: "faculty10@gmail.com",
+    phone: "+91 9876543219",
+    linkedin: "https://linkedin.com/in/sunita-kumar",
+    facebook: "https://facebook.com/sunita.kumar",
+    instagram: "https://instagram.com/sunita_kumar",
+    quote: "Education is not preparation for life; education is life itself.",
+    subjects: ["Artificial Intelligence", "Data Science", "Computer Vision"]
+  }
+];

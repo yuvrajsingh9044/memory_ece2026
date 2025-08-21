@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { motion, useInView } from "framer-motion";
+import { useInView as useInViewObserver } from "react-intersection-observer";
 import Navbar from "../components/Navbar";
+import ParticlesBackground from "../components/ParticlesBackground";
 
 const images = {
   kreedakumbh: Object.values(import.meta.glob("/src/assets/images/kreedakumbh/*.{png,jpg,jpeg}", { eager: true, import: "default" })),
@@ -13,113 +14,237 @@ const images = {
 };
 
 const sections = [
-  { title: "Kreeda-Kumbh", desc: "🪩 A celebration of unity, talent, and energy — our biggest cultural event!", key: "kreedakumbh" },
-  { title: "Aikyam 2.0", desc: "🪩 A celebration of unity, talent, and energy — our biggest cultural event!", key: "aikyam" },
-  { title: "📚Classroom Chronicles", desc: "📸Memorable moments from our time together — from lectures to laughs.", key: "classroom" },
-  { title: "🧩Group Galore", desc: "🎞Snapshots from every squad and circle — friends that became family.", key: "groups" },
-  { title: "👨‍💻Webathon 2.0", desc: "💡 A throwback to our first technical adventure — code, chaos, and caffeine!", key: "webathon" },
-  { title: "Farewell Moments 🎉", desc: "Bittersweet smiles, last hugs, and unforgettable goodbyes.", key: "farewell" },
+  { title: "Kreeda-Kumbh", desc: "A celebration of unity, talent, and energy — our biggest cultural event!", key: "kreedakumbh", icon: "🎭" },
+  { title: "Aikyam 2.0", desc: "A celebration of unity, talent, and energy — our biggest cultural event!", key: "aikyam", icon: "🌟" },
+  { title: "Classroom Chronicles", desc: "Memorable moments from our time together — from lectures to laughs.", key: "classroom", icon: "📚" },
+  { title: "Group Galore", desc: "Snapshots from every squad and circle — friends that became family.", key: "groups", icon: "👥" },
+  { title: "Webathon 2.0", desc: "A throwback to our first technical adventure — code, chaos, and caffeine!", key: "webathon", icon: "💻" },
+  { title: "Farewell Moments", desc: "Bittersweet smiles, last hugs, and unforgettable goodbyes.", key: "farewell", icon: "🎉" },
 ];
+
+const MemoryCard = ({ src, alt, index }) => {
+  const [ref, inView] = useInViewObserver({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.05 }}
+      whileHover={{ scale: 1.03, y: -5 }}
+      className="memory-card group"
+    >
+      <div className="relative overflow-hidden rounded-2xl">
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute bottom-4 left-4 text-white">
+            <p className="text-sm font-medium">Memory #{index + 1}</p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const Memories = () => {
   const [visibleCounts, setVisibleCounts] = useState({});
 
   useEffect(() => {
-    AOS.init({ duration: 800 });
     const init = {};
-    sections.forEach((s) => (init[s.key] = 14));
+    sections.forEach((s) => (init[s.key] = 12));
     setVisibleCounts(init);
   }, []);
 
   const loadMore = (key) => {
     setVisibleCounts((prev) => ({
       ...prev,
-      [key]: prev[key] + 10,
+      [key]: images[key].length, // Load all images in that section
     }));
   };
 
   return (
     <>
+      <ParticlesBackground />
       <Navbar />
-      <section className="pt-24 min-h-screen flex flex-col justify-center items-center text-center px-6 bg-gradient-to-b from-white to-gray-100">
-        <h1 data-aos="fade-down" className="text-5xl md:text-7xl font-bold text-black tracking-tight mb-4">
-          Echoes of ECE 2026
-        </h1>
-        <p data-aos="fade-up" className="text-lg md:text-xl text-gray-600 max-w-2xl">
-          Not just a batch — a forever bond in memory, code, antennas and chaos.
-        </p>
-        <div className="mt-8 animate-bounce text-2xl text-purple-600">↓</div>
-      </section>
 
+      {/* Hero Section */}
+      <motion.section
+        className="pt-32 pb-20 min-h-screen flex flex-col justify-center items-center text-center px-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <motion.h1
+          className="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+            Echoes of
+          </span>
+          <br />
+          <span className="text-yellow-300 animate-pulse">
+            ECE 2026
+          </span>
+        </motion.h1>
+
+        <motion.p
+          className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed mb-8"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          Not just a batch — a forever bond in memory, code, antennas and chaos.
+        </motion.p>
+
+        <motion.div
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="text-3xl text-white/60"
+        >
+          ↓
+        </motion.div>
+      </motion.section>
+
+      {/* Memory Sections */}
       {sections.map((section, idx) => {
         const allImages = images[section.key] || [];
         const visible = visibleCounts[section.key] || 0;
         const visibleImages = allImages.slice(0, visible);
 
-        const columns = [[], [], [], []];
-        visibleImages.forEach((img, i) => {
-          columns[i % 4].push(img);
-        });
-
         return (
-          <section key={idx} className="p-6 md:p-12 bg-white">
-            <div className="text-center mb-8">
-              <h2 data-aos="fade-down" className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-800 mb-4 leading-tight">
-                {section.title}
-              </h2>
-              <p data-aos="fade-up" className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
-                {section.desc}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-4 px-4">
-              {columns.map((col, colIdx) => (
-                <div key={colIdx} className="flex-1 min-w-[200px] flex flex-col gap-4">
-                  {col.map((src, i) => (
-                    <div
-                      key={i}
-                      data-aos="fade-up"
-                      data-aos-delay={(i % 10) * 100}
-                      className="overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300"
-                    >
-                      <img
-                        src={src}
-                        alt={`${section.title} ${i + 1}`}
-                        className="w-full h-auto object-contain transition-transform duration-500 hover:scale-105 cursor-pointer"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            {visible < allImages.length && (
-              <div className="flex justify-center mt-8">
-                <button
-                  onClick={() => loadMore(section.key)}
-                  className="px-6 py-2 bg-[#5e63b6] text-white rounded-lg shadow-md hover:scale-105 transition-transform"
+          <motion.section
+            key={idx}
+            className="py-20 px-6 relative z-10"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div className="max-w-7xl mx-auto">
+              <motion.div
+                className="text-center mb-12"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: true }}
+              >
+                <motion.div
+                  initial={{ scale: 0, rotate: -180 }}
+                  whileInView={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                  className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-3xl shadow-lg"
                 >
-                  Load More
-                </button>
-              </div>
-            )}
-          </section>
+                  {section.icon}
+                </motion.div>
+
+                <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                  {section.title}
+                </h2>
+
+                <p className="text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+                  {section.desc}
+                </p>
+              </motion.div>
+
+              <motion.div
+                className="memory-grid"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                {visibleImages.map((src, i) => (
+                  <MemoryCard
+                    key={i}
+                    src={src}
+                    alt={`${section.title} ${i + 1}`}
+                    index={i}
+                  />
+                ))}
+              </motion.div>
+
+              {visible < allImages.length && (
+                <motion.div
+                  className="flex justify-center mt-12"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                >
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => loadMore(section.key)}
+                    className="btn-primary"
+                  >
+                    Load More Memories
+                  </motion.button>
+                </motion.div>
+              )}
+            </div>
+          </motion.section>
         );
       })}
 
-      {/* Footer Section */}
-        <footer className="py-10 bg-gray-100 text-center text-sm text-gray-500">
-        © IERT Electronics Department Batch 2022–26 · Signed off on DD/MM/YYYY <br />
-        Made with ❤ by{" "}
-        <a
-          href="https://linkedin.com/in/yuvrajsingh001"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline text-blue-500"
-        >
-          Yuvraj
-        </a>
-      </footer>
+      {/* Enhanced Footer */}
+      <motion.footer
+        className="footer relative z-10"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+      >
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="footer-content">
+            <div className="footer-section">
+              <h3>ECE 2022-26</h3>
+              <p>A journey of four years filled with learning, laughter, and lifelong friendships.</p>
+            </div>
+
+            <div className="footer-section">
+              <h3>Quick Links</h3>
+              <ul className="footer-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/memories">Memories</a></li>
+                <li><a href="/students">Students</a></li>
+                <li><a href="/faculty">Faculty</a></li>
+              </ul>
+            </div>
+
+            <div className="footer-section">
+              <h3>Connect</h3>
+              <ul className="footer-links">
+                <li><a href="mailto:contact@ece2026.com">Email Us</a></li>
+                <li><a href="https://linkedin.com">LinkedIn</a></li>
+                <li><a href="https://instagram.com">Instagram</a></li>
+                <li><a href="https://github.com">GitHub</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <p>© IERT Electronics Department Batch 2022–26 · Made with ❤ by{" "}
+              <a
+                href="https://linkedin.com/in/yuvrajsingh001"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                Yuvraj
+              </a>
+            </p>
+          </div>
+        </div>
+      </motion.footer>
     </>
   );
 };

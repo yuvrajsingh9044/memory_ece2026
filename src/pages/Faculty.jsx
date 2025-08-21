@@ -1,14 +1,14 @@
-import React, { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import FacultyCard from "../components/FacultyCard";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
+import FacultyCard from "../components/FacultyCard";
+import ParticlesBackground from "../components/ParticlesBackground";
 
-const faculties = [
+const faculty = [
   {
     name: "Dr. Yatindra Gaurav",
     designation: "Head of Department",
-    photo: "/faculty/2.jpg", 
+    photo: "/faculty/2.jpg",
     email: "ygaurav2000@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/yatindra.gaurav",
@@ -22,7 +22,7 @@ const faculties = [
   {
     name: "Dr. Alka Verma",
     designation: "Asst. Professor, Electronics Department",
-    photo: "/faculty/1.jpg", 
+    photo: "/faculty/1.jpg",
     email: "alkapra25@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/profile.php?id=100054193838509",
@@ -37,7 +37,7 @@ const faculties = [
   {
     name: "Dr. C. P. Singh",
     designation: "Assistant Professor, Electronics Department",
-    photo: "/faculty/3.jpg", 
+    photo: "/faculty/3.jpg",
     //email: "xxx@iert.ac.in",
     linkedin: "https://www.linkedin.com/in/c-p-singh-487b3544/",
     facebook: "https://www.facebook.com/cpsingh66",
@@ -51,7 +51,7 @@ const faculties = [
   {
     name: "Dr. Ayushi Tiwari",
     designation: "Ex. Assistant Professor, Electronics Department",
-    photo: "/faculty/4.jpg", 
+    photo: "/faculty/4.jpg",
     email: "aayushitiwarieee@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/aashi.tiwari.98",
@@ -62,11 +62,11 @@ const faculties = [
       { name: "Signal & Systems", session: "4th Sem, 2023" },
     ],
   },
-  
+
   {
     name: "Mr. Pushpendra Kumar Gupta",
     designation: "Ex. Assistant Professor, Electronics Department",
-    photo: "/faculty/5.jpg", 
+    photo: "/faculty/5.jpg",
     email: "pushpendranit30@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     //facebook: "https://facebook.com/sample",
@@ -80,7 +80,7 @@ const faculties = [
   {
     name: "Mr. Sunil Kumar Tripathi",
     designation: "Ex. Assistant Professor, Electronics Department",
-    photo: "/faculty/6.jpg", 
+    photo: "/faculty/6.jpg",
     //email: "xxx@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     //facebook: "https://facebook.com/sample",
@@ -94,7 +94,7 @@ const faculties = [
   {
     name: "Ankita Kar",
     designation: "Guest Faculty, Electronics Department",
-    photo: "/faculty/7.jpg", 
+    photo: "/faculty/7.jpg",
     email: "ankitakar16@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/erankita.kar",
@@ -110,7 +110,7 @@ const faculties = [
   {
     name: "Kumar Gaurav Singh",
     designation: "Guest Faculty, Electronics Department",
-    photo: "/faculty/8.jpg", 
+    photo: "/faculty/8.jpg",
     email: "gauravsingh7788@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     //facebook: "https://facebook.com/sample",
@@ -126,7 +126,7 @@ const faculties = [
   {
     name: "Nevedita Kar",
     designation: "Guest Faculty, Electronics Department",
-    photo: "/faculty/9.jpg", 
+    photo: "/faculty/9.jpg",
     email: "nivedita0113@gmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/ernivedita.kar",
@@ -140,7 +140,7 @@ const faculties = [
   },
   {
     name: "Sanjiv Kumar Gupta",
-    designation:  "Asst. Professor, Electronics Department",
+    designation: "Asst. Professor, Electronics Department",
     photo: "/faculty/10.jpg",
     email: "xxx@iert.ac.in",
     //linkedin: "https://linkedin.com/in/sampleprofile",
@@ -155,7 +155,7 @@ const faculties = [
   {
     name: "Mr. Anand Kumar Tripathi",
     designation: "Assistant Professor, Applied Sciences",
-    photo: "/faculty/11.jpg", 
+    photo: "/faculty/11.jpg",
     email: "anandtripathi@iert.ac.in",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/anand.tripathi.969300",
@@ -198,7 +198,7 @@ const faculties = [
   },
   {
     name: "Dr. Shrikant Tiwari",
-    designation:  "Ex. Associate Professor, Computer Science Department",
+    designation: "Ex. Associate Professor, Computer Science Department",
     photo: "/faculty/14.jpg",
     email: "shrikant@iert.ac.in",
     linkedin: "https://www.linkedin.com/in/shrikanttiwari15",
@@ -227,7 +227,7 @@ const faculties = [
   {
     name: "Dr. Ashok Kumar Tripathi",
     designation: "Asst. Professor, Computer Science Department",
-    photo: "/faculty/16.jpg", 
+    photo: "/faculty/16.jpg",
     email: "ashu_jhansi@rediffmail.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     //facebook: "https://facebook.com/sample",
@@ -241,7 +241,7 @@ const faculties = [
   {
     name: "*Richa Singh",
     designation: "Asst. Professor, Computer Science Department",
-    photo: "/faculty/17.jpg", 
+    photo: "/faculty/17.jpg",
     //email: "xx@iert.ac.in",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     //facebook: "https://facebook.com/sample",
@@ -255,7 +255,7 @@ const faculties = [
   {
     name: "Rupali Mishra",
     designation: "Asst. Professor, Applied Sciences",
-    photo: "/faculty/18.jpg", 
+    photo: "/faculty/18.jpg",
     email: "rplmisra@gmail.com",
     linkedin: "https://linkedin.com/in/rupali-mishra-76057479",
     //facebook: "https://facebook.com/sample",
@@ -266,7 +266,7 @@ const faculties = [
       { name: "Engineering Chemistry", session: "2nd Sem, 2023" },
     ],
   },
-    {
+  {
     name: "*Mr. Narayan",
     designation: "Asst. Professor, Civil Department",
     photo: "/faculty/19.jpg",
@@ -280,10 +280,10 @@ const faculties = [
       { name: "Environment & Ecology", session: "1st Sem, 2022" },
     ],
   },
-    {
+  {
     name: "*Dhruv Kant Rahi",
     designation: "Asst. Professor, Machanical Department",
-    photo: "/faculty/20.jpg", 
+    photo: "/faculty/20.jpg",
     email: "rahi@iert.ac.in",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/dhruvkant.rahi",
@@ -297,7 +297,7 @@ const faculties = [
   {
     name: "Vivek Tripathi",
     designation: "Asst. Professor, Machanical Department",
-    photo: "/faculty/21.jpg", 
+    photo: "/faculty/21.jpg",
     email: "vivektripathi@iert.ac.in",
     linkedin: "https://www.linkedin.com/in/vivek-tripathi-72309373/",
     facebook: "https://www.facebook.com/vivek.tripathi.98031",
@@ -325,8 +325,8 @@ const faculties = [
   },
   {
     name: "Preeti Singh",
-    designation:  "Asst. Professor, Manegement Department",
-    photo: "/faculty/23.jpg", 
+    designation: "Asst. Professor, Manegement Department",
+    photo: "/faculty/23.jpg",
     email: "preeti@iert.ac.in",
     //linkedin: "https://linkedin.com/in/sampleprofile",
     facebook: "https://www.facebook.com/preeti.singh.729560",
@@ -339,7 +339,7 @@ const faculties = [
   },
   {
     name: "Rishi Raj",
-    designation:  "Asst. Professor, Manegement Department",
+    designation: "Asst. Professor, Manegement Department",
     photo: "/faculty/24.jpg",
     email: "aldsri@yahoo.com",
     //linkedin: "https://linkedin.com/in/sampleprofile",
@@ -354,7 +354,7 @@ const faculties = [
   },
   {
     name: "*Anas Ahmad Siddiqui",
-    designation:  "Asst. Professor, Machanical Department",
+    designation: "Asst. Professor, Machanical Department",
     photo: "/faculty/25.jpg",
     email: "anas091991@gmail.com",
     linkedin: "https://www.linkedin.com/in/anas-ahmad-siddiqui-89395373",
@@ -503,149 +503,218 @@ const managementStaff = [
     quote: "Hey!",
     subjects: [],
   },
-
 ];
 
-const Faculties = () => {
-  useEffect(() => {
-    AOS.init({ duration: 800 });
-  }, []);
+const Faculty = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterDesignation, setFilterDesignation] = useState("all");
+
+  const filteredFaculty = faculty.filter(member => {
+    const matchesSearch = member.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesDesignation = filterDesignation === "all" || member.designation === filterDesignation;
+    return matchesSearch && matchesDesignation;
+  });
+
+  const designationOptions = [
+    { value: "all", label: "All Faculty", icon: "👨‍🏫" },
+    { value: "Head of Department", label: "Head of Department", icon: "👨‍💼" },
+    { value: "Associate Professor", label: "Associate Professor", icon: "👩‍🏫" },
+    { value: "Assistant Professor", label: "Assistant Professor", icon: "👨‍🎓" },
+  ];
 
   return (
     <>
-      <Navbar /> {/* ✅ navbar at top */}
-      <section id="faculties" className="pt-24 min-h-screen bg-gray-50 px-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-8">
-          Guiding Lights: Our Faculty 👨‍🏫
-        </h1>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
-          {faculties.map((faculty, index) => (
-            <FacultyCard key={index} {...faculty} />
-          ))}
-        </div>
-      </section>
+      <ParticlesBackground />
+      <Navbar />
 
-      {/* Management & Staff Section */}
-      <section className="pt-40 min-h-screen bg-white px-6">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-10">
-          Management & Support Staff 🏛
-        </h2>
+      {/* Hero Section */}
+      <motion.section
+        className="pt-32 pb-20 min-h-screen flex flex-col justify-center items-center text-center px-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <motion.h1
+          className="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+            Meet Our
+          </span>
+          <br />
+          <span className="text-yellow-300">
+            Educators
+          </span>
+        </motion.h1>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
-          {managementStaff.map((staff, index) => (
-            <FacultyCard key={`staff-${index}`} {...staff} />
-          ))}
-        </div>
-      </section>
+        <motion.p
+          className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed mb-8"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          Discover the dedicated educators who shape the future of ECE 2022-26. Their expertise and guidance light our path to success.
+        </motion.p>
+      </motion.section>
 
-      <section className="pt-24 min-h-[10vh] bg-white px-6"></section>
-      {/* Footer Section */}
-        <footer className="bg-gray-100 text-gray-900  mt-24 px-6 pt-12 pb-6">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 text-sm">
-            {/* Contact Section */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Contact</h3>
-              <p className="text-gray-600">
-                <strong>Institute of Engineering and Rural Technology Allahabad</strong><br />
-                26, Chatham Lines, Prayagraj, Allahabad (U.P.) – 211002
-              </p>
-              <p className="mt-2 text-gray-800">📞 +91 532 254 4810</p>
-              <p className="mt-2 text-gray-800"> ✉   mailedd@iert.ac.in</p>
-            </div>
-
-            {/* External Portals */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">External Portals</h3>
-              <ul className="space-y-1">
-                <li><a href="https://www.iert.ac.in" className="hover:text-purple-600">IERT, Allahabad</a></li>
-                <li><a href="https://www.iert.ac.in" className="hover:text-purple-600">Alumni Portal (EDD) </a></li>
-                <li><a href="https://aktu.ac.in" className="hover:text-purple-600">AKTU, Lucknow</a></li>
-                <li><a href="https://aicte-india.org" className="hover:text-purple-600">AICTE, New Delhi</a></li>
-                <li><a href="https://www.education.gov.in" className="hover:text-purple-600">Ministry Of Education</a></li>
-                <li><a href="https://pminternship.mca.gov.in" className="hover:text-purple-600">PM Internship Portal</a></li>
-                <li><a href="https://internship.aicte-india.org" className="hover:text-purple-600">National Internship Portal</a></li>
-                <li><a href="https://www.india.gov.in" className="hover:text-purple-600">National Portal Of India</a></li>
-                <li><a href="https://up.gov.in" className="hover:text-purple-600">Gov. Of Uttar Pradesh</a></li>
-              </ul>
-            </div>
-
-            {/* Academic Resources */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3"> Academic Resources</h3>
-              <ul className="space-y-1">
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-purple-100 rounded-xl shadow hover:scale-105 transition">
-                  📘 First Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-pink-100 rounded-xl shadow hover:scale-105 transition">
-                  📗 Second Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-indigo-100 rounded-xl shadow hover:scale-105 transition">
-                  📙 Third Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-yellow-100 rounded-xl shadow hover:scale-105 transition">
-                  📕 Fourth Year Documents
-                </a></li>
-              </ul>
-            </div>
-
-            {/* Feedback Form */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">💬 Share Feedback</h3>
-              <form action="https://formspree.io/f/mwkgrjwl" method="POST" className="space-y-4 text-left text-sm">
-                <div>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Your Name"
-                    className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  />
+      {/* Search and Filter Section */}
+      <motion.section
+        className="py-8 px-6 relative z-10"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="glass p-4 rounded-2xl mb-6">
+            <div className="flex flex-col sm:flex-row gap-3 items-center">
+              {/* Search Input with Magnifying Glass */}
+              <div className="flex-1 w-full relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i className="fas fa-search text-gray-400"></i>
                 </div>
-                <div>
-                  <textarea
-                    name="message"
-                    rows="4"
-                    required
-                    placeholder="Your Message"
-                    className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-md transition"
+                <input
+                  type="text"
+                  placeholder="Search faculty by name..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                />
+              </div>
+
+              {/* Filter Dropdown */}
+              <div className="w-full sm:w-auto">
+                <select
+                  value={filterDesignation}
+                  onChange={(e) => setFilterDesignation(e.target.value)}
+                  className="w-full sm:w-auto px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
                 >
-                  Send Feedback
-                </button>
-              </form>
+                  {designationOptions.map((option) => (
+                    <option key={option.value} value={option.value} className="bg-gray-800 text-white">
+                      {option.icon} {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Results Count */}
+            <motion.p
+              className="text-gray-300 text-center mt-3 text-sm"
+              key={`${searchTerm}-${filterDesignation}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              Showing {filteredFaculty.length} of {faculty.length} faculty members
+            </motion.p>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Faculty Grid */}
+      <motion.section
+        className="py-8 px-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6"
+            layout
+          >
+            {filteredFaculty.map((member, index) => (
+              <motion.div
+                key={member.name}
+                layout
+                initial={{ opacity: 0, y: 100, scale: 0.8 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -50, scale: 0.8 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.05,
+                  ease: "easeOut"
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1
+                }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                <FacultyCard {...member} />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {filteredFaculty.length === 0 && (
+            <motion.div
+              className="text-center py-12"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="text-6xl mb-4">🔍</div>
+              <h3 className="text-2xl font-bold text-white mb-2">No faculty found</h3>
+              <p className="text-gray-300">Try adjusting your search criteria</p>
+            </motion.div>
+          )}
+        </div>
+      </motion.section>
+
+      {/* Simple Footer */}
+      <motion.footer
+        className="footer relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="footer-content">
+            <div className="footer-section">
+              <h3>ECE 2022-26</h3>
+              <p>A journey of four years filled with learning, laughter, and lifelong friendships.</p>
+            </div>
+
+            <div className="footer-section">
+              <h3>Quick Links</h3>
+              <ul className="footer-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/memories">Memories</a></li>
+                <li><a href="/students">Students</a></li>
+                <li><a href="/faculty">Faculty</a></li>
+              </ul>
+            </div>
+
+            <div className="footer-section">
+              <h3>Connect</h3>
+              <ul className="footer-links">
+                <li><a href="mailto:contact@ece2026.com">Email Us</a></li>
+                <li><a href="https://linkedin.com">LinkedIn</a></li>
+                <li><a href="https://instagram.com">Instagram</a></li>
+                <li><a href="https://github.com">GitHub</a></li>
+              </ul>
             </div>
           </div>
 
-          {/* Social Links */}
-          <div className="mt-10 flex justify-center gap-6 text-gray-900 text-2xl">
-            <a href="https://youtube.com" target="_blank" title="YouTube"><i className="fab fa-youtube text-red-600"></i></a>
-            <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i className="fab fa-linkedin text-blue-600"></i></a>
-            <a href="https://twitter.com/iert_prayagraj" target="_blank" title="Twitter"><i className="fab fa-twitter text-blue-600"></i></a>
-            <a href="https://facebook.com" target="_blank" title="Facebook"><i className="fab fa-facebook text-blue-600"></i></a>
-            <a href="https://instagram.com/iert_officials" target="_blank" title="Instagram"><i className="fab fa-instagram text-red-600"></i></a>
-
+          <div className="footer-bottom">
+            <p>© IERT Electronics Department Batch 2022–26 · Made with ❤ by{" "}
+              <a
+                href="https://linkedin.com/in/yuvrajsingh001"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                Yuvraj
+              </a>
+            </p>
           </div>
-
-          {/* Bottom Line */}
-          <div className="py-4 bg-gray-100 text-center text-sm text-gray-600 text-xs border-t">
-            © IERT Electronics Department Batch 2022–26 · All rights reserved. Signed off on DD/MM/YYYY <br />
-            Designed & Developed with ❤ by{" "}
-            <a
-              href="https://linkedin.com/in/yuvrajsingh001"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline text-blue-500"
-            >
-              Yuvraj
-            </a>
-          </div>
-        </footer>
+        </div>
+      </motion.footer>
     </>
   );
 };
 
-export default Faculties;
+export default Faculty;

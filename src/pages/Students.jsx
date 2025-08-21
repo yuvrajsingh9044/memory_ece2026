@@ -1,9 +1,9 @@
 
-import React, { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import StudentCard from "../components/StudentCard";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Navbar from "../components/Navbar";
+import StudentCard from "../components/StudentCard";
+import ParticlesBackground from "../components/ParticlesBackground";
 
 const students = [
   {
@@ -47,9 +47,6 @@ const students = [
     name: "Abdul Rahman Maqsood",
     photo: "/students/1.jpg",
     email: "am8484467@gmail.com",
-    //instagram: "https://instagram.com/",
-    //linkedin: "https://linkedin.com/in/",
-    //github: "https://github.com/",
     phone: "+91 9473630937",
     quote: "Hello World",
   },
@@ -76,7 +73,6 @@ const students = [
     photo: "/students/4.jpg",
     email: "mishraabhishek9490@gmail.com",
     instagram: "https://instagram.com/_mishraabhishek_94",
-    //linkedin: "https://linkedin.com/in/",
     phone: "+91 1000000100",
     quote: "Hello World.",
   },
@@ -104,7 +100,6 @@ const students = [
     photo: "/students/7.jpg",
     email: "adityavermakumar9956@gmail.com",
     instagram: "https://instagram.com/adi._.kumar",
-    //linkedin: "https://linkedin.com/in/yuvrajsingh001",
     phone: "+91 0000",
     quote: "Hello World.",
   },
@@ -149,7 +144,6 @@ const students = [
     photo: "/students/12.jpg",
     email: "anshpandey038@gmail.com",
     instagram: "https://instagram.com/_ansh_pandey_",
-    //linkedin: "https://linkedin.com/in/",
     phone: "+91 7317462588",
     quote: "Hello World.",
   },
@@ -157,8 +151,6 @@ const students = [
     name: "Anubhav Singh",
     photo: "/students/13.jpg",
     email: "as9183181@gmail.com",
-    //instagram: "https://instagram.com/",
-   // linkedin: "https://linkedin.com/in/",
     phone: "+91 7617462588",
     quote: "Hello World.",
   },
@@ -271,7 +263,7 @@ const students = [
     phone: "+91 1000000100",
     quote: "Hello World.",
   },
-    {
+  {
     name: "Chandrabhanu Yadav",
     photo: "/students/27.jpg",
     email: "xyz@gmail.com",
@@ -335,7 +327,7 @@ const students = [
     phone: "+91 1000000100",
     quote: "Dreaming, coding, and living every memory.",
   },
-    {
+  {
     name: "Mohd Zeeshan Khan",
     photo: "/students/34.jpg",
     email: "khanzeeshan7676@gmail.com",
@@ -641,6 +633,7 @@ const students = [
     name: "Yuvraj Singh",
     photo: "/students/67.jpg",
     email: "yuvrajmail9044@gmail.com",
+    rollNo: "2201100300067",
     instagram: "https://instagram.com/yuvra_jsingh",
     linkedin: "https://linkedin.com/in/yuvrajsingh001",
     phone: "+91 9044589920",
@@ -695,136 +688,218 @@ const students = [
     phone: "+91 9044589920",
     quote: "Dreaming, coding, and living every memory.",
     badge: "📶", // Lateral Entry
-  },
+  }
 ];
 
 const Students = () => {
-  useEffect(() => {
-    AOS.init({ duration: 900, offset: 120, easing: "ease-in-out" });
-    setTimeout(() => AOS.refresh(), 100);
-  }, []);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterBadge, setFilterBadge] = useState("all");
+
+  const filteredStudents = students.filter(student => {
+    const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesBadge = filterBadge === "all" || student.badge === filterBadge;
+    return matchesSearch && matchesBadge;
+  });
+
+  const badgeOptions = [
+    { value: "all", label: "All Students", icon: "👥" },
+    { value: "↘️", label: "Branch Change - IN", icon: "↘️" },
+    { value: "↖️", label: "Branch Change - OUT", icon: "↖️" },
+    { value: "❌", label: "Year Back / Left", icon: "❌" },
+    { value: "📶", label: "Lateral Entry", icon: "📶" },
+  ];
 
   return (
     <>
+      <ParticlesBackground />
       <Navbar />
 
-      <section className="pt-24 min-h-screen bg-gray-50 px-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-10">
-          Meet the Batch ✨
-        </h1>
+      {/* Hero Section */}
+      <motion.section
+        className="pt-32 pb-20 min-h-screen flex flex-col justify-center items-center text-center px-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <motion.h1
+          className="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent">
+            Meet The
+          </span>
+          <br />
+          <span className="text-yellow-300">
+            Batch
+          </span>
+        </motion.h1>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
-          {students.map((student, index) => (
-            <StudentCard key={index} {...student} />
-          ))}
-        </div>
-      </section>
+        <motion.p
+          className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed mb-8"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          Discover the brilliant minds of ECE 2022-26 batch. Each one with unique stories, dreams, and achievements.
+        </motion.p>
+      </motion.section>
 
-      {/* Footer Section */}
-        <footer className="bg-gray-100 text-gray-900  mt-24 px-6 pt-12 pb-6">
-          <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 text-sm">
-            {/* Contact Section */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Contact</h3>
-              <p className="text-gray-600">
-                <strong>Institute of Engineering and Rural Technology Allahabad</strong><br />
-                26, Chatham Lines, Prayagraj, Allahabad (U.P.) – 211002
-              </p>
-              <p className="mt-2 text-gray-800">📞 +91 532 254 4810</p>
-              <p className="mt-2 text-gray-800"> ✉   mailedd@iert.ac.in</p>
-            </div>
-
-            {/* External Portals */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">External Portals</h3>
-              <ul className="space-y-1">
-                <li><a href="https://www.iert.ac.in" className="hover:text-purple-600">IERT, Allahabad</a></li>
-                <li><a href="https://www.iert.ac.in" className="hover:text-purple-600">Alumni Portal (EDD) </a></li>
-                <li><a href="https://aktu.ac.in" className="hover:text-purple-600">AKTU, Lucknow</a></li>
-                <li><a href="https://aicte-india.org" className="hover:text-purple-600">AICTE, New Delhi</a></li>
-                <li><a href="https://www.education.gov.in" className="hover:text-purple-600">Ministry Of Education</a></li>
-                <li><a href="https://pminternship.mca.gov.in" className="hover:text-purple-600">PM Internship Portal</a></li>
-                <li><a href="https://internship.aicte-india.org" className="hover:text-purple-600">National Internship Portal</a></li>
-                <li><a href="https://www.india.gov.in" className="hover:text-purple-600">National Portal Of India</a></li>
-                <li><a href="https://up.gov.in" className="hover:text-purple-600">Gov. Of Uttar Pradesh</a></li>
-              </ul>
-            </div>
-
-            {/* Academic Resources */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3"> Academic Resources</h3>
-              <ul className="space-y-1">
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-purple-100 rounded-xl shadow hover:scale-105 transition">
-                  📘 First Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-pink-100 rounded-xl shadow hover:scale-105 transition">
-                  📗 Second Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-indigo-100 rounded-xl shadow hover:scale-105 transition">
-                  📙 Third Year Documents
-                </a></li>
-                <li><a href="#" target="_blank" className="block px-4 py-2 bg-yellow-100 rounded-xl shadow hover:scale-105 transition">
-                  📕 Fourth Year Documents
-                </a></li>
-              </ul>
-            </div>
-
-            {/* Feedback Form */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">💬 Share Feedback</h3>
-              <form action="https://formspree.io/f/mwkgrjwl" method="POST" className="space-y-4 text-left text-sm">
-                <div>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Your Name"
-                    className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  />
+      {/* Search and Filter Section */}
+      <motion.section
+        className="py-8 px-6 relative z-10"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="glass p-4 rounded-2xl mb-6">
+            <div className="flex flex-col sm:flex-row gap-3 items-center">
+              {/* Search Input with Magnifying Glass */}
+              <div className="flex-1 w-full relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <i className="fas fa-search text-gray-400"></i>
                 </div>
-                <div>
-                  <textarea
-                    name="message"
-                    rows="4"
-                    required
-                    placeholder="Your Message"
-                    className="w-full px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-md transition"
+                <input
+                  type="text"
+                  placeholder="Search students by name..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+                />
+              </div>
+
+              {/* Filter Dropdown */}
+              <div className="w-full sm:w-auto">
+                <select
+                  value={filterBadge}
+                  onChange={(e) => setFilterBadge(e.target.value)}
+                  className="w-full sm:w-auto px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
                 >
-                  Send Feedback
-                </button>
-              </form>
+                  {badgeOptions.map((option) => (
+                    <option key={option.value} value={option.value} className="bg-gray-800 text-white">
+                      {option.icon} {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Results Count */}
+            <motion.p
+              className="text-gray-300 text-center mt-3 text-sm"
+              key={`${searchTerm}-${filterBadge}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              Showing {filteredStudents.length} of {students.length} students
+            </motion.p>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Students Grid */}
+      <motion.section
+        className="py-8 px-6 relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            layout
+          >
+            {filteredStudents.map((student, index) => (
+              <motion.div
+                key={student.name}
+                layout
+                initial={{ opacity: 0, y: 100, scale: 0.8 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -50, scale: 0.8 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: index * 0.05,
+                  ease: "easeOut"
+                }}
+                whileInView={{ 
+                  opacity: 1, 
+                  y: 0, 
+                  scale: 1 
+                }}
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                <StudentCard {...student} />
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {filteredStudents.length === 0 && (
+            <motion.div
+              className="text-center py-12"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="text-6xl mb-4">🔍</div>
+              <h3 className="text-2xl font-bold text-white mb-2">No students found</h3>
+              <p className="text-gray-300">Try adjusting your search criteria</p>
+            </motion.div>
+          )}
+        </div>
+      </motion.section>
+
+      {/* Simple Footer */}
+      <motion.footer
+        className="footer relative z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="footer-content">
+            <div className="footer-section">
+              <h3>ECE 2022-26</h3>
+              <p>A journey of four years filled with learning, laughter, and lifelong friendships.</p>
+            </div>
+
+            <div className="footer-section">
+              <h3>Quick Links</h3>
+              <ul className="footer-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/memories">Memories</a></li>
+                <li><a href="/students">Students</a></li>
+                <li><a href="/faculty">Faculty</a></li>
+              </ul>
+            </div>
+
+            <div className="footer-section">
+              <h3>Connect</h3>
+              <ul className="footer-links">
+                <li><a href="mailto:contact@ece2026.com">Email Us</a></li>
+                <li><a href="https://linkedin.com">LinkedIn</a></li>
+                <li><a href="https://instagram.com">Instagram</a></li>
+                <li><a href="https://github.com">GitHub</a></li>
+              </ul>
             </div>
           </div>
 
-          {/* Social Links */}
-          <div className="mt-10 flex justify-center gap-6 text-gray-900 text-2xl">
-            <a href="https://youtube.com" target="_blank" title="YouTube"><i className="fab fa-youtube text-red-600"></i></a>
-            <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i className="fab fa-linkedin text-blue-600"></i></a>
-            <a href="https://twitter.com/iert_prayagraj" target="_blank" title="Twitter"><i className="fab fa-twitter text-blue-600"></i></a>
-            <a href="https://facebook.com" target="_blank" title="Facebook"><i className="fab fa-facebook text-blue-600"></i></a>
-            <a href="https://instagram.com/iert_officials" target="_blank" title="Instagram"><i className="fab fa-instagram text-red-600"></i></a>
-
+          <div className="footer-bottom">
+            <p>© IERT Electronics Department Batch 2022–26 · Made with ❤ by{" "}
+              <a
+                href="https://linkedin.com/in/yuvrajsingh001"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                Yuvraj
+              </a>
+            </p>
           </div>
-
-          {/* Bottom Line */}
-          <div className="py-4 bg-gray-100 text-center text-sm text-gray-600 text-xs border-t">
-            © IERT Electronics Department Batch 2022–26 · All rights reserved. Signed off on DD/MM/YYYY <br />
-            Designed & Developed with ❤ by{" "}
-            <a
-              href="https://linkedin.com/in/yuvrajsingh001"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline text-blue-500"
-            >
-              Yuvraj
-            </a>
-          </div>
-        </footer>
+        </div>
+      </motion.footer>
     </>
   );
 };
