@@ -819,15 +819,15 @@ const Students = () => {
                 initial={{ opacity: 0, y: 100, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -50, scale: 0.8 }}
-                transition={{ 
-                  duration: 0.6, 
+                transition={{
+                  duration: 0.6,
                   delay: index * 0.05,
                   ease: "easeOut"
                 }}
-                whileInView={{ 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1 
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1
                 }}
                 viewport={{ once: true, margin: "-50px" }}
               >
